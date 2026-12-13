@@ -121,7 +121,7 @@ Create a new Supabase project and execute the contents of [supabase_migration.sq
    ```bash
    pip install -r requirements.txt
    ```
-3. Create a `.env` configuration file:
+3. Copy `backend/.env.example` to `backend/.env` and replace the placeholders:
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
    SUPABASE_URL=your_supabase_project_url_here
@@ -141,7 +141,7 @@ Create a new Supabase project and execute the contents of [supabase_migration.sq
    ```bash
    npm install
    ```
-3. Create a `.env` configuration file:
+3. Copy `frontend/.env.example` to `frontend/.env` and replace the placeholders:
    ```env
    VITE_SUPABASE_URL=your_supabase_project_url_here
    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
@@ -154,10 +154,12 @@ Create a new Supabase project and execute the contents of [supabase_migration.sq
 
 ## 🐳 Run with Docker Compose
 
-Docker Desktop with Docker Compose is required. Keep the existing environment files in place:
+Docker Desktop with Docker Compose is required. Create the local environment files from the examples and fill in your credentials:
 
 * `backend/.env` must contain `GEMINI_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`.
 * `frontend/.env` must contain `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The Compose build uses the same Supabase project and proxies API requests through the frontend container.
+
+Do not commit the `.env` files; they contain credentials. The `.env.example` files are safe templates.
 
 From the project root, run:
 
