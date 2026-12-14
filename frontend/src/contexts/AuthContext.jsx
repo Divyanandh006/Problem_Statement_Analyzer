@@ -10,20 +10,8 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null)
 
   useEffect(() => {
-    // Check for developer session first
-    const devSession = localStorage.getItem('psadvisor_dev_session')
-    if (devSession) {
-      try {
-        const session = JSON.parse(devSession)
-        setUser(session.user)
-        setToken(session.access_token)
-        fetchProfile(session.access_token)
-        setLoading(false)
-        return
-      } catch (e) {
-        localStorage.removeItem('psadvisor_dev_session')
-      }
-    }
+    // Remove legacy guest sessions so only Supabase-issued sessions are accepted.
+    localStorage.removeItem('psadvisor_dev_session')
 
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -38,9 +26,6 @@ export function AuthProvider({ children }) {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
-        if (localStorage.getItem('psadvisor_dev_session')) {
-          return
-        }
         if (session) {
           setUser(session.user)
           setToken(session.access_token)
@@ -72,7 +57,6 @@ export function AuthProvider({ children }) {
   }
 
   const signUpWithEmail = async (email, password, fullName) => {
-    localStorage.removeItem('psadvisor_dev_session')
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -93,7 +77,6 @@ export function AuthProvider({ children }) {
   }
 
   const signInWithEmail = async (email, password) => {
-    localStorage.removeItem('psadvisor_dev_session')
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password
@@ -105,25 +88,6 @@ export function AuthProvider({ children }) {
       await fetchProfile(data.session.access_token)
     }
     return data
-  }
-
-  const signInAsDeveloper = async () => {
-    const mockUser = {
-      id: 'd0000000-0000-0000-0000-000000000000',
-      email: 'developer@psadvisor.local',
-      user_metadata: {
-        full_name: 'Dev Guest',
-        avatar_url: 'https://api.dicebear.com/7.x/identicon/svg?seed=developer',
-      }
-    }
-    const session = {
-      access_token: 'developer-token',
-      user: mockUser
-    }
-    localStorage.setItem('psadvisor_dev_session', JSON.stringify(session))
-    setUser(mockUser)
-    setToken('developer-token')
-    await fetchProfile('developer-token')
   }
 
   const signOut = async () => {
@@ -149,7 +113,7 @@ export function AuthProvider({ children }) {
   }, [profile])
 
   return (
-    <AuthContext.Provider value={{ user, profile, token, loading, signUpWithEmail, signInWithEmail, signInAsDeveloper, signOut, fetchProfile }}>
+    <AuthContext.Provider value={{ user, profile, token, loading, signUpWithEmail, signInWithEmail, signOut, fetchProfile }}>
       {children}
     </AuthContext.Provider>
   )

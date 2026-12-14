@@ -151,7 +151,7 @@ function Step({ number, title, desc, delay }) {
 }
 
 export default function LandingPage() {
-  const { user, signUpWithEmail, signInWithEmail, signInAsDeveloper } = useAuth()
+  const { user, signUpWithEmail, signInWithEmail } = useAuth()
   const navigate = useNavigate()
 
   const [isSignUp, setIsSignUp] = useState(false)
@@ -172,18 +172,6 @@ export default function LandingPage() {
       navigate('/app')
     } else {
       authSectionRef.current?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const handleDevSignIn = async () => {
-    try {
-      const loadingToast = toast.loading('Signing in anonymously...')
-      await signInAsDeveloper()
-      toast.dismiss(loadingToast)
-      toast.success('Signed in successfully!')
-      navigate('/app')
-    } catch (err) {
-      toast.error('Developer sign-in failed. Check if Anonymous Auth is enabled in Supabase.')
     }
   }
 
@@ -384,21 +372,6 @@ export default function LandingPage() {
                   </button>
                 </form>
 
-                {/* Divider / Dev sign in */}
-                <div className="relative flex py-2 items-center">
-                  <div className="flex-grow border-t border-[var(--border-subtle)]"></div>
-                  <span className="flex-shrink mx-4 text-xs text-[var(--text-muted)] font-mono uppercase tracking-widest">or</span>
-                  <div className="flex-grow border-t border-[var(--border-subtle)]"></div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleDevSignIn}
-                  id="dev-signin-btn"
-                  className="btn-secondary w-full py-3 text-sm font-semibold border border-[var(--border)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-btn flex items-center justify-center gap-2 transition-all duration-200"
-                >
-                  Developer Guest Access
-                </button>
               </div>
             )}
           </motion.div>

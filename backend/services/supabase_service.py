@@ -9,28 +9,12 @@ from config import SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 
 
-class MockUser:
-    def __init__(self, user_id: str, email: str, name: str, avatar_url: str):
-        self.id = user_id
-        self.email = email
-        self.user_metadata = {
-            "full_name": name,
-            "avatar_url": avatar_url
-        }
-
 # ── Auth ───────────────────────────────────────────────────────────────────────
 def get_user_from_token(jwt_token: str):
     """
     Validate a Supabase JWT token and return the user object.
     Returns None if token is invalid.
     """
-    if jwt_token == "developer-token":
-        return MockUser(
-            user_id="d0000000-0000-0000-0000-000000000000",
-            email="developer@psadvisor.local",
-            name="Dev Guest",
-            avatar_url="https://api.dicebear.com/7.x/identicon/svg?seed=developer"
-        )
     try:
         response = supabase.auth.get_user(jwt_token)
         return response.user
@@ -147,17 +131,6 @@ def get_profile(user_id: str) -> dict | None:
         )
         if result.data:
             return result.data[0]
-        
-        # If developer user and profile doesn't exist, create it
-        if user_id == "d0000000-0000-0000-0000-000000000000":
-            insert_result = supabase.table("profiles").insert({
-                "id": user_id,
-                "display_name": "Dev Guest",
-                "avatar_url": "https://api.dicebear.com/7.x/identicon/svg?seed=developer",
-                "theme": "dark",
-                "default_model": "gemini-2.5-flash"
-            }).execute()
-            return insert_result.data[0] if insert_result.data else None
     except Exception as e:
         print("Failed to get/create profile:", e)
     return None

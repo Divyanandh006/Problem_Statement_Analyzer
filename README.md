@@ -47,7 +47,7 @@ Instead of manual search or basic text scanning, PSAdvisor operates as a domain-
 
 ### 🔐 Multi-Tier Secure Authentication
 * Native **Supabase JWT** Email & Password authentication.
-* **Developer Guest Access** bypass, simulating session tokens for rapid local styling and pipeline sandbox testing.
+* Protected routes and API requests require a valid Supabase-issued session.
 
 ---
 

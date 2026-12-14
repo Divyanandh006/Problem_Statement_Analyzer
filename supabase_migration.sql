@@ -123,14 +123,3 @@ CREATE POLICY "Users can manage own files"
 -- Next: Create the 'ps-uploads' storage bucket in Supabase Dashboard
 -- Storage → Buckets → New Bucket → name: ps-uploads → Private
 
--- ── 8. Developer Mock User Seeding (Required for Local Dev Sign-In) ──
-INSERT INTO auth.users (id, email, raw_user_meta_data, aud, role)
-VALUES (
-  'd0000000-0000-0000-0000-000000000000',
-  'developer@psadvisor.local',
-  '{"full_name": "Dev Guest", "avatar_url": "https://api.dicebear.com/7.x/identicon/svg?seed=developer"}'::jsonb,
-  'authenticated',
-  'authenticated'
-)
-ON CONFLICT (id) DO NOTHING;
-
